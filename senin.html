@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapan Senin?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Shadows Into Light', cursive; }
+  </style>
+</head>
+<body class="bg-[#f0f0f0] flex flex-col items-center justify-center h-screen text-[#c32a2a]">
+
+  <h1 class="text-[clamp(28px,6vmin,64px)] mb-8 font-bold">Waktu Menuju Senin Jam 6 Pagi 🕕</h1>
+  <div id="countdown" class="text-[clamp(24px,5vmin,48px)] font-semibold"></div>
+
+  <button onclick="window.location.href='index.html'" 
+    class="mt-10 bg-[#c32a2a] text-white px-6 py-2 rounded-full hover:bg-[#a21a1a] transition">
+    Balik Lagi ❤️
+  </button>
+
+  <script>
+    function getNextMondayAt6AM() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Minggu, 1 = Senin, ...
+      const diffToMonday = (1 - day + 7) % 7; // Senin berikutnya
+      const nextMonday = new Date(now);
+      nextMonday.setDate(now.getDate() + diffToMonday);
+      nextMonday.setHours(6, 0, 0, 0); // jam 6 pagi
+
+      // Kalau sekarang udah lewat Senin jam 6 pagi, hitung ke Senin depan
+      if (now > nextMonday) {
+        nextMonday.setDate(nextMonday.getDate() + 7);
+      }
+
+      return nextMonday;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const target = getNextMondayAt6AM();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "Udah Senin jam 6 pagi 😍";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `${days} hari ${hours.toString().padStart(2, "0")} jam ${minutes.toString().padStart(2, "0")} menit ${seconds.toString().padStart(2, "0")} detik`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>

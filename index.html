@@ -1,0 +1,45 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Miss You &lt;3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="heart-beat.png">
+    <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Shadows Into Light', cursive; }
+        .text-shadow { text-shadow: 8px 8px 30px rgba(0, 0, 0, 0.5); }
+    </style>
+</head>
+<body class="bg-[#f0f0f0] text-[#111] flex items-center justify-center h-screen">
+
+    <div class="relative w-[90vmin] h-[90vmin] max-w-[500px] max-h-[500px]" x-data="{ clicked1: false, clicked2: false, clicked3: false, showButton: false }">
+
+        <div @click="clicked1 = !clicked1" :class="!clicked1 ? 'w-[20%] h-[20%] top-0 left-0 rounded-full' : 'w-[60%] h-[60%] top-0 left-0 rounded-full bg-[#c32a2a]'" class="absolute flex items-center justify-center text-[18vmin] transition-all duration-1000 ease-in-out cursor-pointer text-shadow hover:text-[#c32a2a] w-[60%] h-[60%] top-0 left-0 rounded-full bg-[#c32a2a]">
+             <span :class="{ 'scale-0': clicked1 }" class="transition-transform duration-500 scale-0">AKU</span>
+        </div>
+
+        <div @click="clicked2 = !clicked2" :class="!clicked2 ? 'w-[20%] h-[20%] top-0 right-0 rounded-full' : 'w-[60%] h-[60%] top-0 right-0 rounded-full bg-[#c32a2a]'" class="absolute flex items-center justify-center text-[18vmin] transition-all duration-1000 ease-in-out cursor-pointer text-shadow hover:text-[#c32a2a] w-[60%] h-[60%] top-0 right-0 rounded-full bg-[#c32a2a]">
+            <span :class="{ 'scale-0': clicked2 }" class="transition-transform duration-500 scale-0">KANGENN</span>
+        </div>
+
+        <div @click="clicked3 = !clicked3; setTimeout(() => showButton = true, 1000)" :class="!clicked3 ? 'w-[20%] h-[20%] bottom-0 left-1/2 -translate-x-1/2' : 'w-[55%] h-[55%] bottom-[19.2%] left-[22.5%] rotate-45 bg-[#c32a2a]'" class="absolute flex items-center justify-center text-[18vmin] transition-all duration-1000 ease-in-out cursor-pointer text-shadow hover:text-[#c32a2a] w-[55%] h-[55%] bottom-[19.2%] left-[22.5%] rotate-45 bg-[#c32a2a]">
+            <span :class="{ 'scale-0': clicked3 }" class="transition-transform duration-500 scale-0">KAMUU</span>
+        </div>
+
+        <!-- Tombol baru muncul setelah KAMUU diklik -->
+        <template x-if="showButton">
+          <button 
+            onclick="window.location.href='senin.html'" 
+            class="absolute bottom-[-60px] left-1/2 -translate-x-1/2 bg-[#c32a2a] text-white px-6 py-2 rounded-full text-[clamp(16px,4vmin,20px)] shadow-lg hover:bg-[#a21a1a] transition">
+            Kapan Senin?
+          </button>
+        </template>
+
+    </div>
+    
+    <span class="absolute bottom-10 text-gray-500 text-[clamp(16px,4vmin,24px)]">(klik kata-kata)</span>
+
+</body></html>
